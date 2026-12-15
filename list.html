@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>รายการซ่อม | แจ้งซ่อมแผนกคอม</title><link rel="stylesheet" href="style.css"></head><body>
+<main><h2>รายการซ่อม</h2><div class="card"><input id="q" placeholder="ค้นหาอุปกรณ์ ห้อง ผู้แจ้ง"><select id="s"><option value="">ทุกสถานะ</option></select><div id="t"></div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script>
+<script>
+STATUS.forEach(s => $("s").add(new Option(s)));
+api.list().then(rows => { const draw = () => $("t").innerHTML = table(rows.filter(r =>
+    (!$("s").value || r.status === $("s").value) &&
+    (r.device + r.room + r.reporter).toLowerCase().includes($("q").value.toLowerCase())));
+  $("q").oninput = $("s").onchange = draw; draw(); });
+</script></body></html>

@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาพรวม | แจ้งซ่อมแผนกคอม</title><link rel="stylesheet" href="style.css"></head><body>
+<main><h2>ภาพรวมงานซ่อม</h2><div class="grid" id="c"></div><div class="card"><h3>งานล่าสุด</h3><div id="t"></div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script>
+<script>
+api.list().then(r => { $("c").innerHTML = counts(r); $("t").innerHTML = table(r.slice(0, 5)); });
+</script></body></html>

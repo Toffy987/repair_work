@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แจ้งซ่อม | แจ้งซ่อมแผนกคอม</title><link rel="stylesheet" href="style.css"></head><body>
+<main><form class="card" id="f"><h2>แจ้งซ่อม</h2><label>ผู้แจ้ง<input name="reporter" required></label><label>ห้อง<input name="room" required></label><label>อุปกรณ์ / หมายเลขครุภัณฑ์<input name="device" required></label><label>อาการเสีย<textarea name="problem" rows="4" required></textarea></label><button>บันทึกการแจ้งซ่อม</button></form></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script>
+<script>
+$("f").onsubmit = async e => { e.preventDefault(); e.submitter.disabled = true;
+  await api.add(Object.fromEntries(new FormData(e.target))); location.href = "list.html"; };
+</script></body></html>

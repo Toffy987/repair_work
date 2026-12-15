@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เข้าสู่ระบบ | แจ้งซ่อมแผนกคอม</title><link rel="stylesheet" href="style.css"></head><body>
+<main><form class="card login" id="f"><h2>ระบบติดตามงานซ่อม<br>แผนกคอมพิวเตอร์</h2><label>ชื่อผู้ใช้<input id="u" required></label><label>รหัสผ่าน<input id="p" type="password" required></label><button>เข้าสู่ระบบ</button></form></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script>
+<script>
+$("f").onsubmit = async e => { e.preventDefault();
+  const x = await api.login($("u").value.trim(), $("p").value);
+  if (!x) return alert("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง");
+  sessionStorage.setItem("user", JSON.stringify(x)); location.href = "dashboard.html"; };
+</script></body></html>

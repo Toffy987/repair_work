@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>รายละเอียด | แจ้งซ่อมแผนกคอม</title><link rel="stylesheet" href="style.css"></head><body>
+<main><div class="card"><h2>รายละเอียดงานซ่อม</h2><div id="d"></div></div><form class="card" id="f"><label>สถานะ<select id="s"></select></label><label>บันทึกของช่าง<textarea id="n" rows="3"></textarea></label><button>บันทึก</button><button type="button" class="red" id="x" hidden>ลบรายการ</button></form></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+STATUS.forEach(s => $("s").add(new Option(s)));
+api.get(id).then(r => { if (!r) return location.replace("list.html");
+  $("d").innerHTML = [["วันที่แจ้ง", day(r.created_at)], ["ผู้แจ้ง", r.reporter], ["ห้อง", r.room], ["อุปกรณ์", r.device], ["อาการ", r.problem]]
+    .map(([k, v]) => `<p><b>${k}:</b> ${esc(v)}</p>`).join("");
+  $("s").value = r.status; $("n").value = r.note || ""; });
+$("f").onsubmit = async e => { e.preventDefault(); await api.update(id, { status: $("s").value, note: $("n").value }); alert("บันทึกแล้ว"); };
+$("x").hidden = user?.role !== "admin";
+$("x").onclick = async () => { if (confirm("ยืนยันการลบ?")) { await api.remove(id); location.href = "list.html"; } };
+</script></body></html>
